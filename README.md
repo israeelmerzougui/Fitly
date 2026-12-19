@@ -2,7 +2,7 @@
 
 Application de seconde main entre particuliers, avec un fil d'articles personnalisé selon le style, les couleurs, la taille et le budget de l'utilisateur.
 
-Projet réalisé par **Derouich** et **Elmerzougui** — École Supérieure de Technologie, 2026 / 2027.
+Projet réalisé par **Marwa Derouich** et **Israe Elmerzougui** — École Supérieure de Technologie, 2026 / 2027.
 
 ## Fonctionnalités
 
