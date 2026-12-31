@@ -88,7 +88,8 @@ function nx(){const d=S.draft;
   render()}
 
 // ---------- Pages ----------
-const card=a=>`<div class="card" onclick="op('${a.id}')"><div class="ph" style="background:${COL[a.color]}"><span class="sc">${score(a)}%</span>
+const fond=a=>a.photo?`url(${a.photo}) center/cover`:COL[a.color];
+const card=a=>`<div class="card" onclick="op('${a.id}')"><div class="ph" style="background:${fond(a)}"><span class="sc">${score(a)}%</span>
   <button class="hrt" aria-label="Favori" onclick="event.stopPropagation();fv('${a.id}')">${S.favs.includes(a.id)?'♥':'♡'}</button></div>
   <div class="in"><b>${esc(a.title)}</b><div class="m">${a.size}, ${esc(a.etat)}</div><div class="pr">${a.price} MAD</div></div></div>`;
 function list(){let l=all().filter(a=>(!S.cat||a.cat===S.cat)&&(!S.q||(a.title+' '+a.style+' '+a.color).toLowerCase().includes(S.q.toLowerCase())));
@@ -103,15 +104,22 @@ function home(){return `<h2>Ton fil</h2>
 function favs(){const l=S.favs.map(find).filter(Boolean);
   return `<h2>Favoris</h2>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="mut">Touche le cœur d’un article pour le retrouver ici.</p>'}`}
 function sell(){return `<h2>Vendre un article</h2>
-  <input id="st" placeholder="Titre">
+  <input   <input id="ph" type="file" accept="image/*">
   <select id="sc">${opts(CAT)}</select><select id="ss">${opts(STY)}</select><select id="sl">${opts(COLN)}</select>
   <select id="sz">${opts(SIZ)}</select><select id="se">${opts(ETAT)}</select><select id="sv">${opts(VIL)}</select>
   <input id="sp" type="number" min="1" placeholder="Prix (MAD)"><p class="err" id="err"></p>
   <button class="btn" onclick="pub()">Publier l’annonce</button>`}
-function pub(){const t=$('#st').value.trim(),p=+$('#sp').value;
+function pub(){const t=$('#st').value.trim(),p=+$('#sp').value,f=$('#ph').files[0];
   if(!t)return err('Le titre est obligatoire.');if(!(p>0))return err('Indique un prix supérieur à 0.');
-  S.mine.unshift({id:'u'+Date.now(),seller:'me',title:t,cat:$('#sc').value,style:$('#ss').value,color:$('#sl').value,size:$('#sz').value,etat:$('#se').value,city:$('#sv').value,price:p});
-  S.tab='home';S.mode='all';save();render()}
+  const a={id:'u'+Date.now(),seller:'me',title:t,cat:$('#sc').value,style:$('#ss').value,color:$('#sl').value,size:$('#sz').value,etat:$('#se').value,city:$('#sv').value,price:p};
+  const fin=()=>{S.mine.unshift(a);S.tab='home';S.mode='all';save();render()};
+  if(!f)return fin();
+  const img=new Image();
+  img.onload=()=>{const k=Math.min(1,500/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    a.photo=c.toDataURL('image/jpeg',0.7);fin()};
+  img.onerror=()=>err('Image non valide.');
+  img.src=URL.createObjectURL(f)}
 function prof(){const p=S.profile;
   return `<h2>Mon profil</h2><p>Styles : ${p.st.join(', ')}<br>Couleurs : ${p.co.join(', ')}<br>Taille : ${p.size}, budget : ${p.budget} MAD</p>
   <button class="btn alt" onclick="S.draft={st:S.profile.st.slice(),co:S.profile.co.slice(),size:S.profile.size,budget:S.profile.budget};S.profile=null;S.step=1;render()">Modifier mon style</button>
@@ -120,7 +128,7 @@ function prof(){const p=S.profile;
 
 // ---------- Fenêtres : fiche, commande, messagerie ----------
 function modal(){const m=S.modal;if(!m)return'';const a=find(m.id);let h='';
-  if(m.t==='item')h=`<div class="ph big" style="background:${COL[a.color]}"></div><h3>${esc(a.title)}</h3>
+  if(m.t==='item')h=`<div class="ph big" style="background:${fond(a)}"></div><h3>${esc(a.title)}</h3>
     <p class="mut">${a.style}, ${a.color}, taille ${a.size}, ${esc(a.etat)}, ${esc(a.city)}</p><div class="pr">${a.price} MAD, ${score(a)}% de correspondance</div>
     <div class="row"><button class="btn" onclick="S.modal={t:'order',id:'${a.id}'};render()">Commander</button>
     <button class="btn alt" onclick="S.modal={t:'chat',id:'${a.id}'};render()">Écrire au vendeur</button>
