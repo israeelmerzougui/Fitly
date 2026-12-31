@@ -106,6 +106,8 @@ function home(){return `<h2>Ton fil</h2>
 function favs(){const l=S.favs.map(find).filter(Boolean);
   return `<h2>Favoris</h2>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="mut">Touche le cœur d’un article pour le retrouver ici.</p>'}`}
 function sell(){return `<h2>Vendre un article</h2>
+  <input id="st" placeholder="Titre">
+  <input id="ph" type="file" accept="image/*">
   <input   <input id="ph" type="file" accept="image/*">
   <select id="sc">${opts(CAT)}</select><select id="ss">${opts(STY)}</select><select id="sl">${opts(COLN)}</select>
   <select id="sz">${opts(SIZ)}</select><select id="se">${opts(ETAT)}</select><select id="sv">${opts(VIL)}</select>
