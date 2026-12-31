@@ -8,6 +8,7 @@ Projet réalisé par **Marwa Derouich** et **Israe Elmerzougui** — École Sup�
 
 - **Onboarding de style** : choix du style, des couleurs, de la taille et du budget en 3 étapes.
 - **Fil personnalisé** : articles classés avec un pourcentage de correspondance, recherche et filtres, mode « Pour moi ».
+- **Tri par prix** : croissant ou décroissant.
 - **Vendre en 1 minute** : publication d'une annonce (titre, photo, prix, état).
 - **Photos des annonces** : image redimensionnée avant l'enregistrement, affichée sur la carte et la fiche article.
 - **Acheter et discuter** : favoris, messagerie acheteur-vendeur, commande avec paiement à la livraison.
@@ -62,5 +63,5 @@ Application déployée : https://israeelmerzougui.github.io/Fitly/
 
 | Nom | Contribution |
 |---|---|
-| Marwa Derouich | Ajout des photos aux annonces, documentation fonctionnelle, mise à jour du README, base de données, commande, intégration |
-| Israe Elmerzougui | Maquettes, onboarding, fil et filtres, publication d'annonces, messagerie, tests |
+| Marwa Derouich | Photos des annonces, tri par prix, correction du formulaire, documentation fonctionnelle, README |
+| Israe Elmerzougui | Mise en ligne du prototype, déploiement GitHub Pages, README |
