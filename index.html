@@ -57,7 +57,7 @@ const D=Array.from({length:25},(_,i)=>({id:'d'+i,seller:'demo',cat:CAT[i%6],styl
 
 function load(){try{return JSON.parse(localStorage.getItem('fitly'))||{}}catch(e){return{}}}
 let S=Object.assign({profile:null,favs:[],mine:[],orders:[],msgs:[],sold:[]},load(),
-  {tab:'home',mode:'me',q:'',cat:'',step:1,modal:null,draft:{st:[],co:[],size:'M',budget:''}});
+  {sort:'',tab:'home',mode:'me',q:'',cat:'',step:1,modal:null,draft:{st:[],co:[],size:'M',budget:''}});
 function save(){try{localStorage.setItem('fitly',JSON.stringify({profile:S.profile,favs:S.favs,mine:S.mine,orders:S.orders,msgs:S.msgs,sold:S.sold}))}catch(e){}}
 
 const $=s=>document.querySelector(s);
@@ -95,12 +95,14 @@ const card=a=>`<div class="card" onclick="op('${a.id}')"><div class="ph" style="
 function list(){let l=all().filter(a=>(!S.cat||a.cat===S.cat)&&(!S.q||(a.title+' '+a.style+' '+a.color).toLowerCase().includes(S.q.toLowerCase())));
   if(S.mode==='me')l=l.filter(a=>score(a)>=40);
   l.sort((a,b)=>score(b)-score(a));
+  if(S.sort==='asc')l.sort((a,b)=>a.price-b.price);
+  if(S.sort==='desc')l.sort((a,b)=>b.price-a.price);
   return l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="mut">Aucun article ne correspond. Essaie le mode « Tout ».</p>'}
 function home(){return `<h2>Ton fil</h2>
   <input id="q" placeholder="Rechercher un article" value="${esc(S.q)}" oninput="S.q=this.value;$('#list').innerHTML=list()">
   <div class="row"><select style="flex:1;width:auto" onchange="S.cat=this.value;render()"><option value="">Toutes catégories</option>${CAT.map(c=>`<option${c===S.cat?' selected':''}>${c}</option>`).join('')}</select>
   <button class="chip${S.mode==='me'?' on':''}" onclick="S.mode='me';render()">Pour moi</button>
-  <button class="chip${S.mode==='all'?' on':''}" onclick="S.mode='all';render()">Tout</button></div><div id="list">${list()}</div>`}
+  <button class="chip${S.mode==='all'?' on':''}" onclick="S.mode='all';render()">Tout</button></div><select aria-label="Trier" onchange="S.sort=this.value;render()"><option value="">Trier par pertinence</option><option value="asc"${S.sort==='asc'?' selected':''}>Prix croissant</option><option value="desc"${S.sort==='desc'?' selected':''}>Prix décroissant</option></select><div id="list">${list()}</div>`}
 function favs(){const l=S.favs.map(find).filter(Boolean);
   return `<h2>Favoris</h2>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="mut">Touche le cœur d’un article pour le retrouver ici.</p>'}`}
 function sell(){return `<h2>Vendre un article</h2>
