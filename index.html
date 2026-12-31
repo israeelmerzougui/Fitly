@@ -108,7 +108,6 @@ function favs(){const l=S.favs.map(find).filter(Boolean);
 function sell(){return `<h2>Vendre un article</h2>
   <input id="st" placeholder="Titre">
   <input id="ph" type="file" accept="image/*">
-  <input   <input id="ph" type="file" accept="image/*">
   <select id="sc">${opts(CAT)}</select><select id="ss">${opts(STY)}</select><select id="sl">${opts(COLN)}</select>
   <select id="sz">${opts(SIZ)}</select><select id="se">${opts(ETAT)}</select><select id="sv">${opts(VIL)}</select>
   <input id="sp" type="number" min="1" placeholder="Prix (MAD)"><p class="err" id="err"></p>
